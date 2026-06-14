@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>城阅 CityBrowse - 发现身边的阅读空间</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .splash {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(180deg, var(--color-bg) 0%, var(--color-bg-secondary) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .splash::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle at 30% 30%, rgba(139, 41, 66, 0.05) 0%, transparent 50%),
+                  radial-gradient(circle at 70% 70%, rgba(45, 90, 74, 0.05) 0%, transparent 50%);
+      animation: float 20s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      50% { transform: translate(-2%, -2%) rotate(1deg); }
+    }
+
+    .splash-content {
+      text-align: center;
+      z-index: 1;
+    }
+
+    .splash-logo {
+      font-family: var(--font-serif);
+      font-size: 3.5rem;
+      font-weight: 700;
+      color: var(--color-primary);
+      margin-bottom: 8px;
+      animation: fadeInUp 0.8s ease;
+    }
+
+    .splash-tagline {
+      font-size: 1rem;
+      color: var(--color-text-secondary);
+      margin-bottom: 48px;
+      animation: fadeInUp 0.8s ease 0.2s both;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .splash-features {
+      display: flex;
+      gap: 32px;
+      margin-bottom: 48px;
+      animation: fadeInUp 0.8s ease 0.4s both;
+    }
+
+    .splash-feature {
+      text-align: center;
+    }
+
+    .splash-feature-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 8px;
+    }
+
+    .splash-feature-icon.purple { background: rgba(139, 41, 66, 0.1); color: var(--color-primary); }
+    .splash-feature-icon.green { background: rgba(45, 90, 74, 0.1); color: var(--color-secondary); }
+    .splash-feature-icon.gold { background: rgba(212, 168, 83, 0.1); color: var(--color-accent); }
+
+    .splash-feature-icon svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .splash-feature span {
+      font-size: 0.8rem;
+      color: var(--color-text-secondary);
+    }
+
+    .splash-btn {
+      animation: fadeInUp 0.8s ease 0.6s both;
+    }
+
+    .splash-btn .btn {
+      min-width: 200px;
+    }
+
+    .splash-version {
+      position: absolute;
+      bottom: 24px;
+      font-size: 0.75rem;
+      color: var(--color-text-light);
+    }
+  </style>
+</head>
+<body>
+  <div class="splash">
+    <div class="splash-content">
+      <h1 class="splash-logo">城阅</h1>
+      <p class="splash-tagline">发现身边的阅读空间与活动</p>
+
+      <div class="splash-features">
+        <div class="splash-feature">
+          <div class="splash-feature-icon purple">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+            </svg>
+          </div>
+          <span>LBS发现</span>
+        </div>
+        <div class="splash-feature">
+          <div class="splash-feature-icon green">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+            </svg>
+          </div>
+          <span>活动聚合</span>
+        </div>
+        <div class="splash-feature">
+          <div class="splash-feature-icon gold">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+            </svg>
+          </div>
+          <span>真实评价</span>
+        </div>
+      </div>
+
+      <div class="splash-btn">
+        <a href="pages/home.html" class="btn btn-primary btn-lg">
+          开始探索
+        </a>
+      </div>
+    </div>
+
+    <div class="splash-version">CityBrowse v1.0 概念演示</div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

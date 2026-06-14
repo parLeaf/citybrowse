@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>活动详情 - 城阅 CityBrowse</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <style>
+    .event-detail-header {
+      position: relative;
+      height: 260px;
+      overflow: hidden;
+    }
+
+    .event-detail-header img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .event-detail-header::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 100px;
+      background: linear-gradient(transparent, rgba(0,0,0,0.6));
+    }
+
+    .event-detail-back {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(0,0,0,0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      z-index: 10;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .event-detail-back:active {
+      transform: scale(0.9);
+    }
+
+    .event-detail-back svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .event-type-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: var(--color-primary);
+      color: white;
+      z-index: 5;
+    }
+
+    .event-detail-content {
+      background: var(--color-bg);
+      border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+      margin-top: -24px;
+      position: relative;
+      z-index: 5;
+      padding: 20px 16px;
+    }
+
+    .event-detail-title {
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      line-height: 1.4;
+      margin-bottom: 16px;
+    }
+
+    .event-meta-cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .event-meta-card {
+      flex: 1;
+      min-width: 140px;
+      background: var(--color-card);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .event-meta-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .event-meta-icon.date { background: rgba(139, 41, 66, 0.1); color: var(--color-primary); }
+    .event-meta-icon.time { background: rgba(45, 90, 74, 0.1); color: var(--color-secondary); }
+    .event-meta-icon.spot { background: rgba(212, 168, 83, 0.1); color: var(--color-accent); }
+
+    .event-meta-icon svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .event-meta-label {
+      font-size: 0.75rem;
+      color: var(--color-text-secondary);
+      margin-bottom: 2px;
+    }
+
+    .event-meta-value {
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .event-detail-desc {
+      background: var(--color-card);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+
+    .event-detail-desc h3 {
+      font-size: 1rem;
+      margin-bottom: 10px;
+    }
+
+    .event-detail-desc p {
+      font-size: 0.9rem;
+      color: var(--color-text-secondary);
+      line-height: 1.7;
+    }
+
+    .event-space-card {
+      background: var(--color-card);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-bottom: 20px;
+      cursor: pointer;
+      transition: var(--transition);
+      border: 1px solid var(--color-border-light);
+    }
+
+    .event-space-card:active {
+      background: var(--color-bg-secondary);
+    }
+
+    .event-space-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .event-space-cover {
+      width: 50px;
+      height: 50px;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .event-space-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .event-space-info {
+      flex: 1;
+    }
+
+    .event-space-name {
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+    }
+
+    .event-space-meta {
+      font-size: 0.8rem;
+      color: var(--color-text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .event-space-meta svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .progress-section {
+      background: var(--color-card);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .progress-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .progress-stats {
+      font-size: 0.85rem;
+      color: var(--color-text-secondary);
+    }
+
+    .progress-stats strong {
+      color: var(--color-primary);
+    }
+
+    .progress-bar {
+      height: 8px;
+      background: var(--color-border);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+      border-radius: 4px;
+      transition: width 0.5s ease;
+    }
+
+    .progress-info {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 8px;
+      font-size: 0.8rem;
+      color: var(--color-text-secondary);
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: var(--radius-md);
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .status-badge.registering {
+      background: rgba(76, 175, 80, 0.1);
+      color: var(--color-success);
+    }
+
+    .status-badge.full {
+      background: rgba(255, 152, 0, 0.1);
+      color: var(--color-warning);
+    }
+
+    .status-badge.cancelled {
+      background: rgba(229, 57, 53, 0.1);
+      color: var(--color-error);
+    }
+
+    .status-badge svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .registration-section {
+      background: var(--color-card);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .registration-title {
+      font-weight: 600;
+      font-size: 1rem;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 12px;
+    }
+
+    .form-row .form-group {
+      flex: 1;
+    }
+
+    .success-content {
+      text-align: center;
+      padding: 20px;
+    }
+
+    .success-icon {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: rgba(76, 175, 80, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+    }
+
+    .success-icon svg {
+      width: 36px;
+      height: 36px;
+      color: var(--color-success);
+    }
+
+    .success-title {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .success-text {
+      font-size: 0.9rem;
+      color: var(--color-text-secondary);
+      margin-bottom: 20px;
+    }
+
+    .cancel-btn {
+      width: 100%;
+      padding: 12px;
+      border: 1.5px solid var(--color-border);
+      border-radius: var(--radius-md);
+      text-align: center;
+      color: var(--color-text-secondary);
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: var(--transition);
+      margin-top: 12px;
+    }
+
+    .cancel-btn:active {
+      border-color: var(--color-error);
+      color: var(--color-error);
+      background: rgba(229, 57, 53, 0.05);
+    }
+
+    .event-footer {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 430px;
+      background: var(--color-card);
+      border-top: 1px solid var(--color-border);
+      padding: 12px 16px;
+      display: flex;
+      gap: 12px;
+      z-index: 100;
+    }
+
+    .event-footer .btn {
+      flex: 1;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <div class="event-detail-header">
+      <img id="eventCover" src="" alt="">
+      <div class="event-detail-back" onclick="history.back()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15,18 9,12 15,6"/></svg>
+      </div>
+      <span class="event-type-badge" id="eventType"></span>
+    </div>
+
+    <div class="event-detail-content">
+      <h1 class="event-detail-title" id="eventTitle"></h1>
+
+      <div class="event-meta-cards">
+        <div class="event-meta-card">
+          <div class="event-meta-icon date">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </div>
+          <div>
+            <div class="event-meta-label">日期</div>
+            <div class="event-meta-value" id="eventDate"></div>
+          </div>
+        </div>
+        <div class="event-meta-card">
+          <div class="event-meta-icon time">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>
+          </div>
+          <div>
+            <div class="event-meta-label">时间</div>
+            <div class="event-meta-value" id="eventTime"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="event-detail-desc">
+        <h3>活动介绍</h3>
+        <p id="eventDesc"></p>
+      </div>
+
+      <div class="progress-section">
+        <div class="progress-header">
+          <span class="progress-title">报名情况</span>
+          <div id="statusBadge" class="status-badge registering">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22,4 12,14.01 9,11.01"/></svg>
+            报名中
+          </div>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-info">
+          <span><strong id="registeredCount">0</strong> 人已报名</span>
+          <span>共 <strong id="maxParticipants">0</strong> 名额</span>
+        </div>
+      </div>
+
+      <div class="event-space-card" id="spaceCard" onclick="goToSpace()">
+        <div class="event-space-header">
+          <div class="event-space-cover">
+            <img id="spaceCover" src="" alt="">
+          </div>
+          <div class="event-space-info">
+            <div class="event-space-name" id="spaceName"></div>
+            <div class="event-space-meta">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span id="spaceAddress"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="registrationSection" class="registration-section">
+        <h3 class="registration-title">填写报名信息</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">姓名</label>
+            <input type="text" class="form-input" id="regName" placeholder="请输入姓名" value="阅读爱好者">
+          </div>
+          <div class="form-group">
+            <label class="form-label">手机号</label>
+            <input type="tel" class="form-input" id="regPhone" placeholder="请输入手机号" value="138****8888">
+          </div>
+        </div>
+        <button class="btn btn-primary btn-lg w-full" id="registerBtn" onclick="handleRegister()">
+          立即报名
+        </button>
+      </div>
+
+      <div id="registeredSection" class="registration-section" style="display:none">
+        <div class="success-content">
+          <div class="success-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22,4 12,14.01 9,11.01"/></svg>
+          </div>
+          <h3 class="success-title">报名成功</h3>
+          <p class="success-text">请按时参加活动，期待与您相遇</p>
+          <button class="btn btn-primary w-full" onclick="goToMyRegistration()">查看我的报名</button>
+          <div class="cancel-btn" onclick="handleCancelRegistration()">取消报名</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/app.js"></script>
+  <script>
+    let currentEvent = null;
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      const eventId = params.get('id') || 'event_001';
+      currentEvent = State.data.getEventById(eventId);
+
+      if (!currentEvent) {
+        showToast('活动不存在');
+        return;
+      }
+
+      renderEventDetail();
+      checkRegistrationStatus();
+    });
+
+    function renderEventDetail() {
+      const space = State.data.getSpaceById(currentEvent.spaceId);
+      const progress = (currentEvent.registered / currentEvent.maxParticipants) * 100;
+
+      document.getElementById('eventCover').src = currentEvent.cover;
+      document.getElementById('eventType').textContent = currentEvent.type;
+      document.getElementById('eventTitle').textContent = currentEvent.title;
+      document.getElementById('eventDate').textContent = `${formatDate(currentEvent.date)} ${getDayOfWeek(currentEvent.date)}`;
+      document.getElementById('eventTime').textContent = currentEvent.time;
+      document.getElementById('eventDesc').textContent = currentEvent.description;
+      document.getElementById('registeredCount').textContent = currentEvent.registered;
+      document.getElementById('maxParticipants').textContent = currentEvent.maxParticipants;
+      document.getElementById('progressFill').style.width = `${progress}%`;
+
+      if (space) {
+        document.getElementById('spaceCover').src = space.cover;
+        document.getElementById('spaceName').textContent = space.name;
+        document.getElementById('spaceAddress').textContent = space.address;
+      }
+
+      // Update status badge
+      const statusBadge = document.getElementById('statusBadge');
+      if (currentEvent.status === 'full') {
+        statusBadge.className = 'status-badge full';
+        statusBadge.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> 已满员`;
+      }
+    }
+
+    function checkRegistrationStatus() {
+      const registration = State.data.getRegistrationByEventId(currentEvent.id);
+      const isFull = currentEvent.status === 'full';
+
+      if (registration) {
+        document.getElementById('registrationSection').style.display = 'none';
+        document.getElementById('registeredSection').style.display = 'block';
+        document.getElementById('registerBtn').disabled = true;
+      } else if (isFull) {
+        document.getElementById('registerBtn').disabled = true;
+        document.getElementById('registerBtn').textContent = '名额已满';
+      }
+    }
+
+    function handleRegister() {
+      const name = document.getElementById('regName').value.trim();
+      const phone = document.getElementById('regPhone').value.trim();
+
+      if (!name) {
+        showToast('请输入姓名');
+        return;
+      }
+
+      if (!phone) {
+        showToast('请输入手机号');
+        return;
+      }
+
+      if (!/^1[3-9]\d{9}$/.test(phone.replace(/\*/g, '0'))) {
+        showToast('请输入有效的手机号');
+        return;
+      }
+
+      const success = State.registerEvent(currentEvent.id);
+
+      if (success) {
+        showToast('报名成功！');
+        document.getElementById('registrationSection').style.display = 'none';
+        document.getElementById('registeredSection').style.display = 'block';
+
+        // Add notification message
+        State.data.messages.unshift({
+          id: 'msg_' + Date.now(),
+          type: 'event_reminder',
+          title: '报名成功',
+          content: `您已成功报名「${currentEvent.title}」，请按时参加`,
+          time: new Date().toLocaleString('zh-CN'),
+          read: false
+        });
+      } else {
+        showToast('报名失败，请稍后重试', 'error');
+      }
+    }
+
+    function handleCancelRegistration() {
+      if (!confirm('确定要取消报名吗？')) return;
+
+      const success = State.cancelRegistration(currentEvent.id);
+
+      if (success) {
+        showToast('已取消报名');
+        document.getElementById('registrationSection').style.display = 'block';
+        document.getElementById('registeredSection').style.display = 'none';
+        document.getElementById('registerBtn').disabled = false;
+        document.getElementById('registerBtn').textContent = '立即报名';
+
+        // Update progress
+        document.getElementById('registeredCount').textContent = currentEvent.registered;
+        const progress = (currentEvent.registered / currentEvent.maxParticipants) * 100;
+        document.getElementById('progressFill').style.width = `${progress}%`;
+      }
+    }
+
+    function goToSpace() {
+      window.location.href = `space-detail.html?id=${currentEvent.spaceId}`;
+    }
+
+    function goToMyRegistration() {
+      window.location.href = 'profile.html';
+    }
+  </script>
+</body>
+</html>

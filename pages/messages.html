@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>消息 - 城阅 CityBrowse</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <style>
+    .messages-header {
+      background: var(--color-card);
+      padding: 16px;
+      border-bottom: 1px solid var(--color-border-light);
+    }
+
+    .messages-header h1 {
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      color: var(--color-primary);
+    }
+
+    .message-tabs {
+      display: flex;
+      background: var(--color-bg-secondary);
+      padding: 4px;
+      border-radius: var(--radius-md);
+      margin: 12px 16px 0;
+    }
+
+    .message-tab {
+      flex: 1;
+      padding: 10px;
+      text-align: center;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      color: var(--color-text-secondary);
+      transition: var(--transition);
+    }
+
+    .message-tab.active {
+      background: var(--color-card);
+      color: var(--color-primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .message-tab .badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 9px;
+      font-size: 0.7rem;
+      background: var(--color-primary);
+      color: white;
+      margin-left: 4px;
+    }
+
+    .messages-list {
+      padding: 12px 16px;
+    }
+
+    .message-card {
+      display: flex;
+      gap: 12px;
+      padding: 14px;
+      background: var(--color-card);
+      border-radius: var(--radius-lg);
+      margin-bottom: 10px;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .message-card:active {
+      transform: scale(0.98);
+    }
+
+    .message-card.unread {
+      background: linear-gradient(135deg, rgba(139, 41, 66, 0.03) 0%, rgba(139, 41, 66, 0.08) 100%);
+      border-left: 3px solid var(--color-primary);
+    }
+
+    .message-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .message-icon.event {
+      background: rgba(139, 41, 66, 0.1);
+      color: var(--color-primary);
+    }
+
+    .message-icon.system {
+      background: rgba(45, 90, 74, 0.1);
+      color: var(--color-secondary);
+    }
+
+    .message-icon svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .message-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .message-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .message-title .unread-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--color-primary);
+      flex-shrink: 0;
+    }
+
+    .message-text {
+      font-size: 0.85rem;
+      color: var(--color-text-secondary);
+      line-height: 1.5;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .message-time {
+      font-size: 0.75rem;
+      color: var(--color-text-light);
+      margin-top: 6px;
+    }
+
+    .no-messages {
+      text-align: center;
+      padding: 80px 20px;
+      color: var(--color-text-secondary);
+    }
+
+    .no-messages svg {
+      width: 64px;
+      height: 64px;
+      margin-bottom: 16px;
+      opacity: 0.4;
+    }
+
+    .empty-title {
+      font-size: 1rem;
+      margin-bottom: 8px;
+      color: var(--color-text);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <div class="messages-header">
+      <h1>消息</h1>
+    </div>
+
+    <div class="message-tabs">
+      <button class="message-tab active" data-tab="all">
+        全部<span class="badge" id="unreadBadge">2</span>
+      </button>
+      <button class="message-tab" data-tab="event">活动</button>
+      <button class="message-tab" data-tab="system">系统</button>
+    </div>
+
+    <div class="messages-list" id="messagesList"></div>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <a href="home.html" class="nav-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>
+      <span>首页</span>
+    </a>
+    <a href="events.html" class="nav-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      <span>活动</span>
+    </a>
+    <a href="messages.html" class="nav-item active">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <span>消息</span>
+    </a>
+    <a href="profile.html" class="nav-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      <span>我的</span>
+    </a>
+  </nav>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/app.js"></script>
+  <script>
+    let currentTab = 'all';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderMessages();
+      updateUnreadBadge();
+
+      // Tab switching
+      document.querySelectorAll('.message-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.message-tab').forEach(t => t.classList.remove('active'));
+          tab.classList.add('active');
+          currentTab = tab.dataset.tab;
+          renderMessages();
+        });
+      });
+    });
+
+    function renderMessages() {
+      const container = document.getElementById('messagesList');
+      let messages = [...State.data.messages];
+
+      // Filter
+      if (currentTab === 'event') {
+        messages = messages.filter(m => m.type === 'event_reminder');
+      } else if (currentTab === 'system') {
+        messages = messages.filter(m => m.type === 'system');
+      }
+
+      if (messages.length === 0) {
+        container.innerHTML = `
+          <div class="no-messages">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            </svg>
+            <h3 class="empty-title">暂无消息</h3>
+            <p>这里会显示您的活动通知和系统消息</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = messages.map(msg => {
+        const iconClass = msg.type === 'event_reminder' ? 'event' : 'system';
+        const icon = msg.type === 'event_reminder' ? Icons.calendar : Icons.bell;
+
+        return `
+          <div class="message-card ${msg.read ? '' : 'unread'}" onclick="handleMessage('${msg.id}')">
+            <div class="message-icon ${iconClass}">
+              ${icon}
+            </div>
+            <div class="message-content">
+              <div class="message-title">
+                ${msg.read ? '' : '<span class="unread-dot"></span>'}
+                ${msg.title}
+              </div>
+              <div class="message-text">${msg.content}</div>
+              <div class="message-time">${msg.time}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function handleMessage(msgId) {
+      const msg = State.data.messages.find(m => m.id === msgId);
+      if (msg && !msg.read) {
+        msg.read = true;
+        renderMessages();
+        updateUnreadBadge();
+        showToast('消息已读');
+      }
+    }
+
+    function updateUnreadBadge() {
+      const count = State.data.getUnreadCount();
+      const badge = document.getElementById('unreadBadge');
+      if (badge) {
+        badge.textContent = count;
+        badge.style.display = count > 0 ? 'inline-flex' : 'none';
+      }
+    }
+  </script>
+</body>
+</html>

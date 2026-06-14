@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>商家管理 - 城阅 CityBrowse</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <style>
+    .business-header {
+      background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-secondary-light) 100%);
+      padding: 24px 16px;
+      color: white;
+    }
+
+    .business-header-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .back-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .back-btn:active {
+      transform: scale(0.9);
+    }
+
+    .back-btn svg {
+      width: 20px;
+      height: 20px;
+      color: white;
+    }
+
+    .business-header h1 {
+      font-size: 1.3rem;
+      color: white;
+    }
+
+    .business-stats {
+      display: flex;
+      gap: 16px;
+    }
+
+    .business-stat {
+      flex: 1;
+      background: rgba(255,255,255,0.15);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      text-align: center;
+    }
+
+    .business-stat-value {
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .business-stat-label {
+      font-size: 0.75rem;
+      opacity: 0.9;
+    }
+
+    .business-content {
+      padding: 16px;
+    }
+
+    .section-card {
+      background: var(--color-card);
+      border-radius: var(--radius-lg);
+      margin-bottom: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .section-header {
+      padding: 16px;
+      border-bottom: 1px solid var(--color-border-light);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .section-header h2 {
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-header h2 svg {
+      width: 18px;
+      height: 18px;
+      color: var(--color-secondary);
+    }
+
+    .publish-btn {
+      padding: 8px 16px;
+      background: var(--color-secondary);
+      color: white;
+      border-radius: var(--radius-md);
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: var(--transition);
+    }
+
+    .publish-btn:active {
+      transform: scale(0.95);
+    }
+
+    .publish-btn svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .chart-container {
+      padding: 20px;
+      height: 160px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-around;
+      gap: 8px;
+    }
+
+    .chart-bar {
+      flex: 1;
+      background: var(--color-secondary);
+      border-radius: 4px 4px 0 0;
+      min-height: 20px;
+      opacity: 0.7;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .chart-bar:hover {
+      opacity: 1;
+    }
+
+    .chart-bar::after {
+      content: attr(data-value);
+      position: absolute;
+      bottom: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.65rem;
+      color: var(--color-text-secondary);
+      padding-bottom: 4px;
+      white-space: nowrap;
+    }
+
+    .chart-labels {
+      display: flex;
+      justify-content: space-around;
+      padding: 0 16px 16px;
+      font-size: 0.7rem;
+      color: var(--color-text-secondary);
+    }
+
+    .event-manage-card {
+      display: flex;
+      gap: 12px;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--color-border-light);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .event-manage-card:last-child {
+      border-bottom: none;
+    }
+
+    .event-manage-card:active {
+      background: var(--color-bg-secondary);
+    }
+
+    .event-manage-cover {
+      width: 60px;
+      height: 60px;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .event-manage-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .event-manage-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .event-manage-title {
+      font-weight: 500;
+      font-size: 0.9rem;
+      margin-bottom: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .event-manage-meta {
+      font-size: 0.75rem;
+      color: var(--color-text-secondary);
+      margin-bottom: 4px;
+    }
+
+    .event-manage-status {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-size: 0.7rem;
+    }
+
+    .event-manage-status.upcoming {
+      background: rgba(76, 175, 80, 0.1);
+      color: var(--color-success);
+    }
+
+    .event-manage-status.full {
+      background: rgba(255, 152, 0, 0.1);
+      color: var(--color-warning);
+    }
+
+    .event-manage-actions {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .event-action-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .event-action-btn svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .event-action-btn.edit {
+      background: var(--color-bg-secondary);
+      color: var(--color-text-secondary);
+    }
+
+    .event-action-btn.delete {
+      background: rgba(229, 57, 53, 0.1);
+      color: var(--color-error);
+    }
+
+    .no-events {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--color-text-secondary);
+    }
+
+    .no-events svg {
+      width: 48px;
+      height: 48px;
+      margin-bottom: 12px;
+      opacity: 0.4;
+    }
+
+    /* Publish Modal */
+    .publish-form {
+      padding: 4px 0;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 12px;
+    }
+
+    .form-row .form-group {
+      flex: 1;
+    }
+
+    .image-upload {
+      border: 2px dashed var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      text-align: center;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .image-upload:hover {
+      border-color: var(--color-secondary);
+      background: rgba(45, 90, 74, 0.05);
+    }
+
+    .image-upload svg {
+      width: 32px;
+      height: 32px;
+      color: var(--color-text-light);
+      margin-bottom: 8px;
+    }
+
+    .image-upload span {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--color-text-secondary);
+    }
+
+    .image-preview {
+      width: 100%;
+      height: 120px;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      margin-top: 12px;
+    }
+
+    .image-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .success-content {
+      text-align: center;
+      padding: 32px;
+    }
+
+    .success-icon {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: rgba(45, 90, 74, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+    }
+
+    .success-icon svg {
+      width: 36px;
+      height: 36px;
+      color: var(--color-secondary);
+    }
+
+    .success-title {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .success-text {
+      font-size: 0.9rem;
+      color: var(--color-text-secondary);
+    }
+
+    .info-notice {
+      background: rgba(45, 90, 74, 0.05);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      margin-top: 16px;
+      font-size: 0.8rem;
+      color: var(--color-secondary);
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .info-notice svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <div class="business-header">
+      <div class="business-header-top">
+        <div class="back-btn" onclick="history.back()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15,18 9,12 15,6"/></svg>
+        </div>
+        <h1>商家管理</h1>
+      </div>
+      <div class="business-stats">
+        <div class="business-stat">
+          <div class="business-stat-value" id="statViews">1256</div>
+          <div class="business-stat-label">本周浏览</div>
+        </div>
+        <div class="business-stat">
+          <div class="business-stat-value" id="statRegs">89</div>
+          <div class="business-stat-label">报名人数</div>
+        </div>
+        <div class="business-stat">
+          <div class="business-stat-value" id="statReviews">12</div>
+          <div class="business-stat-label">新增评价</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="business-content">
+      <!-- Chart -->
+      <div class="section-card">
+        <div class="section-header">
+          <h2>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>
+            本周数据趋势
+          </h2>
+        </div>
+        <div class="chart-container" id="chartContainer"></div>
+        <div class="chart-labels">
+          <span>周一</span>
+          <span>周二</span>
+          <span>周三</span>
+          <span>周四</span>
+          <span>周五</span>
+          <span>周六</span>
+          <span>周日</span>
+        </div>
+      </div>
+
+      <!-- My Events -->
+      <div class="section-card">
+        <div class="section-header">
+          <h2>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            我的活动
+          </h2>
+          <div class="publish-btn" onclick="openPublishModal()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            发布活动
+          </div>
+        </div>
+        <div id="myEventsList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Publish Modal -->
+  <div class="modal-overlay" id="publishModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>发布新活动</h3>
+        <div class="modal-close" onclick="closeModal('publishModal')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </div>
+      </div>
+      <div id="publishFormContainer">
+        <div class="publish-form">
+          <div class="form-group">
+            <label class="form-label">活动标题</label>
+            <input type="text" class="form-input" id="pubTitle" placeholder="如：周末读书分享会">
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">活动日期</label>
+              <input type="date" class="form-input" id="pubDate">
+            </div>
+            <div class="form-group">
+              <label class="form-label">活动时间</label>
+              <input type="text" class="form-input" id="pubTime" placeholder="如：14:00-16:00">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">活动类型</label>
+            <select class="form-input" id="pubType">
+              <option value="读书会">读书会</option>
+              <option value="讲座">讲座</option>
+              <option value="工作坊">工作坊</option>
+              <option value="亲子">亲子</option>
+              <option value="展览">展览</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">人数上限</label>
+            <input type="number" class="form-input" id="pubMax" placeholder="最大参与人数" value="30">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">活动简介</label>
+            <textarea class="form-input form-textarea" id="pubDesc" placeholder="描述活动内容和亮点..."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">活动海报</label>
+            <div class="image-upload" onclick="document.getElementById('pubCoverInput').click()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21,15 16,10 5,21"/></svg>
+              <span>点击上传图片</span>
+            </div>
+            <input type="file" id="pubCoverInput" accept="image/*" style="display:none" onchange="previewImage(this)">
+            <div class="image-preview" id="coverPreview" style="display:none"></div>
+          </div>
+
+          <div class="info-notice">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            活动发布后将显示在城阅平台供用户浏览和报名
+          </div>
+
+          <button class="btn btn-secondary btn-lg w-full" style="margin-top:16px" onclick="submitEvent()">
+            确认发布
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/app.js"></script>
+  <script>
+    // Mock merchant space ID
+    const MERCHANT_SPACE_ID = 'space_001';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderChart();
+      renderMyEvents();
+      updateStats();
+    });
+
+    function renderChart() {
+      const container = document.getElementById('chartContainer');
+      const data = State.data.merchantStats.weeklyViews;
+      const max = Math.max(...data, 1);
+
+      container.innerHTML = data.map((value, idx) => {
+        const height = value ? Math.max((value / max) * 100, 15) : 15;
+        return `<div class="chart-bar" style="height:${height}%" data-value="${value || 0}"></div>`;
+      }).join('');
+    }
+
+    function renderMyEvents() {
+      const container = document.getElementById('myEventsList');
+      const events = State.data.getEventsBySpaceId(MERCHANT_SPACE_ID);
+
+      if (events.length === 0) {
+        container.innerHTML = `
+          <div class="no-events">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+            </svg>
+            <p>暂无发布的活动</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = events.map(event => `
+        <div class="event-manage-card">
+          <div class="event-manage-cover">
+            <img src="${event.cover}" alt="${event.title}">
+          </div>
+          <div class="event-manage-content">
+            <div class="event-manage-title">${event.title}</div>
+            <div class="event-manage-meta">${formatDate(event.date)} · ${event.registered}/${event.maxParticipants}人</div>
+            <span class="event-manage-status ${event.status}">${event.status === 'full' ? '已满员' : '报名中'}</span>
+          </div>
+          <div class="event-manage-actions">
+            <div class="event-action-btn edit" onclick="editEvent('${event.id}')">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+            </div>
+            <div class="event-action-btn delete" onclick="deleteEvent('${event.id}')">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3,6 5,6 21,6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function updateStats() {
+      const stats = State.data.merchantStats;
+      document.getElementById('statViews').textContent = stats.views;
+      document.getElementById('statRegs').textContent = stats.registrations;
+      document.getElementById('statReviews').textContent = stats.newReviews;
+    }
+
+    function openPublishModal() {
+      // Reset form
+      document.getElementById('pubTitle').value = '';
+      document.getElementById('pubDate').value = '';
+      document.getElementById('pubTime').value = '';
+      document.getElementById('pubType').value = '读书会';
+      document.getElementById('pubMax').value = '30';
+      document.getElementById('pubDesc').value = '';
+      document.getElementById('coverPreview').style.display = 'none';
+
+      // Set default date to tomorrow
+      const tomorrow = new Date();
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      document.getElementById('pubDate').value = tomorrow.toISOString().split('T')[0];
+
+      openModal('publishModal');
+    }
+
+    function previewImage(input) {
+      if (input.files && input.files[0]) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          const preview = document.getElementById('coverPreview');
+          preview.innerHTML = `<img src="${e.target.result}" alt="预览">`;
+          preview.style.display = 'block';
+        };
+        reader.readAsDataURL(input.files[0]);
+      }
+    }
+
+    function submitEvent() {
+      const title = document.getElementById('pubTitle').value.trim();
+      const date = document.getElementById('pubDate').value;
+      const time = document.getElementById('pubTime').value.trim();
+      const type = document.getElementById('pubType').value;
+      const max = parseInt(document.getElementById('pubMax').value) || 30;
+      const desc = document.getElementById('pubDesc').value.trim();
+
+      if (!title) {
+        showToast('请输入活动标题');
+        return;
+      }
+
+      if (!date) {
+        showToast('请选择活动日期');
+        return;
+      }
+
+      if (!time) {
+        showToast('请输入活动时间');
+        return;
+      }
+
+      if (!desc) {
+        showToast('请输入活动简介');
+        return;
+      }
+
+      const space = State.data.getSpaceById(MERCHANT_SPACE_ID);
+
+      State.publishEvent({
+        spaceId: MERCHANT_SPACE_ID,
+        spaceName: space ? space.name : '我的书店',
+        title,
+        date,
+        time,
+        maxParticipants: max,
+        description: desc,
+        cover: 'https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=400&h=250&fit=crop',
+        type
+      });
+
+      closeModal('publishModal');
+      renderMyEvents();
+      showToast('活动发布成功！');
+    }
+
+    function editEvent(eventId) {
+      showToast('编辑功能开发中');
+    }
+
+    function deleteEvent(eventId) {
+      if (!confirm('确定要删除这个活动吗？')) return;
+
+      const idx = State.data.events.findIndex(e => e.id === eventId);
+      if (idx > -1) {
+        State.data.events.splice(idx, 1);
+        renderMyEvents();
+        showToast('活动已删除');
+      }
+    }
+  </script>
+</body>
+</html>
